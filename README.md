@@ -18,6 +18,33 @@ Works with any client that speaks the [Model Context Protocol](https://modelcont
 
 All three only read. None of them changes anything.
 
+## What the agent gets back
+
+`inspect_page` on a pricing page that someone left out of search by mistake:
+
+```json
+{
+  "requestedUrl": "http://example.com/pricing",
+  "finalUrl": "https://example.com/pricing",
+  "status": 200,
+  "redirects": 1,
+  "title": "Pricing",
+  "description": null,
+  "canonical": "https://example.com/plans",
+  "robotsMeta": "noindex",
+  "h1": ["Pricing"],
+  "issues": [
+    "no meta description",
+    "the page is marked noindex, so search engines will leave it out",
+    "the canonical link points to a different URL: https://example.com/plans",
+    "the <html> tag has no lang attribute",
+    "og:title or og:image is missing, so shared links will have a poor preview"
+  ]
+}
+```
+
+(Shortened: the full result also has the lengths, language, Open Graph tags and word count.)
+
 ## Install
 
 Needs Node.js 22.18 or newer.
